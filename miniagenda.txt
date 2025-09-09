@@ -1,0 +1,25 @@
+import tkinter as tk
+from tkinter import ttk
+
+def salvar_compromisso():
+    compromisso = entrada.get()
+    if compromisso:
+        lista_compromissos.insert(tk.END, compromisso)
+        entrada.delete(0, tk.END)
+
+root = tk.Tk()
+root.title("Agenda de Compromissos")
+root.geometry("400x300")
+
+ttk.Label(root, text="Digite um compromisso:").pack(pady=5)
+entrada = ttk.Entry(root, width=40)
+entrada.pack(pady=5)
+
+btn_salvar = ttk.Button(root, text="Salvar", command=salvar_compromisso)
+btn_salvar.pack(pady=5)
+
+ttk.Label(root, text="Compromissos:").pack(pady=5)
+lista_compromissos = tk.Listbox(root, width=50)
+lista_compromissos.pack(pady=5, expand=True, fill=tk.BOTH)
+
+root.mainloop()
